@@ -82,9 +82,12 @@ namespace E_commerce.API.Controllers
             });
         }
         [HttpPost("logout")]
-        public async Task<IActionResult> Logout()
+        public async Task<IActionResult> Logout([FromBody] string refreshToken)
         {
-            var refreshToken = Request.Cookies["refreshToken"];
+            if (refreshToken==null)
+            {
+                refreshToken = Request.Cookies["refreshToken"];
+            }          
             if (string.IsNullOrEmpty(refreshToken))
                 return BadRequest(localizer["tokenisrequired"].Value);
             var result = await tokenService.RevokeRefreshTokenAsync(refreshToken, userManager);

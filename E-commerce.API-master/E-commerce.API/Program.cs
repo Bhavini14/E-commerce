@@ -28,15 +28,18 @@ namespace E_commerce.API
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-            var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
+            //var MyAllowSpecificOrigins = "_myAllowSpecificOrigins";
+            var MyAllowSpecificOrigins = "VueCors";
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy(name: MyAllowSpecificOrigins,
                                   policy =>
                                   {
-                                      policy.AllowAnyOrigin();
+                                      //policy.AllowAnyOrigin();
+                                      policy.WithOrigins("http://localhost:5173");
                                       policy.AllowAnyMethod();
                                       policy.AllowAnyHeader();
+                                      policy.AllowCredentials();
                                   });
             });
             var connect = builder.Configuration.GetConnectionString("defultconnection");

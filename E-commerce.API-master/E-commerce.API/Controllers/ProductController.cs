@@ -88,10 +88,10 @@ namespace E_commerce.API.Controllers
 
         [HttpPost]
         //[Authorize("Permission.Product.Create")]
-        [Authorize(Roles="User")]
-        [Authorize(Roles = "Honer")]
+       // [Authorize(Roles="User")]
+        //[Authorize(Roles = "Honer")]
         public async Task<IActionResult> Createsdasd([FromForm] CreateProductDTO createProductDTO)
-          {
+         {
             if(!ModelState.IsValid) return BadRequest(ModelState);
             var product=Mapper.Map<Product>(createProductDTO);
             await GenProduct.Create(product);
